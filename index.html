@@ -44,9 +44,9 @@
         .tab-btn {
             background: none;
             border: none;
-            padding: 0.75rem 1.8rem;
+            padding: 0.6rem 1.5rem;
             font-family: inherit;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             color: #5f8dae;
             cursor: pointer;
@@ -84,15 +84,50 @@
         .balance-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             letter-spacing: -0.01em;
-            min-width: 680px;
+            table-layout: fixed;
+        }
+
+        /* Настройка ширины колонок — делаем ячейки уже */
+        .balance-table th:nth-child(1),
+        .balance-table td:nth-child(1) {
+            width: 38%;
+            min-width: 200px;
+        }
+        .balance-table th:nth-child(2),
+        .balance-table td:nth-child(2) {
+            width: 20%;
+            min-width: 130px;
+        }
+        .balance-table th:nth-child(3),
+        .balance-table td:nth-child(3) {
+            width: 20%;
+            min-width: 130px;
+        }
+        .balance-table th:nth-child(4),
+        .balance-table td:nth-child(4) {
+            width: 22%;
+            min-width: 130px;
+        }
+        /* Для ОФР (3 колонки) */
+        .balance-table.three-cols th:nth-child(1),
+        .balance-table.three-cols td:nth-child(1) {
+            width: 48%;
+        }
+        .balance-table.three-cols th:nth-child(2),
+        .balance-table.three-cols td:nth-child(2) {
+            width: 26%;
+        }
+        .balance-table.three-cols th:nth-child(3),
+        .balance-table.three-cols td:nth-child(3) {
+            width: 26%;
         }
 
         .balance-table th,
         .balance-table td {
             border: 1.5px solid #95CAFA;
-            padding: 1rem 0.9rem;
+            padding: 0.7rem 0.6rem;
             vertical-align: middle;
             text-align: left;
             background-color: white;
@@ -103,7 +138,7 @@
             background-color: #f9fcff;
             font-weight: 600;
             color: #1a3b4f;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             letter-spacing: 0.3px;
             border-bottom-width: 2px;
         }
@@ -118,22 +153,22 @@
 
         .elegant-select {
             width: 100%;
-            padding: 0.6rem 0.75rem;
+            padding: 0.45rem 0.6rem;
             font-family: 'Segoe UI', 'Inter', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 500;
             color: #0b2b3b;
             background-color: #ffffff;
             border: 1.5px solid #cde3f5;
-            border-radius: 18px;
+            border-radius: 16px;
             cursor: pointer;
             outline: none;
             transition: all 0.2s;
             appearance: none;
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233b7a9e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233b7a9e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
             background-repeat: no-repeat;
-            background-position: right 0.8rem center;
-            background-size: 14px;
+            background-position: right 0.6rem center;
+            background-size: 12px;
             box-shadow: 0 1px 2px rgba(0,0,0,0.02);
         }
 
@@ -151,6 +186,7 @@
             font-weight: 500;
             color: #1f3e53;
             background-color: #fefefe;
+            font-size: 0.85rem;
         }
 
         .cell-correct {
@@ -174,18 +210,18 @@
         .action-button {
             background: none;
             border: 1.5px solid #95CAFA;
-            padding: 0.5rem 1.4rem;
+            padding: 0.4rem 1.2rem;
             border-radius: 40px;
             font-family: inherit;
             font-weight: 500;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: #2c6e9e;
             cursor: pointer;
             transition: 0.2s;
             background-color: white;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .action-button:hover {
@@ -207,17 +243,20 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
         }
 
-        @media (max-width: 750px) {
+        @media (max-width: 850px) {
             .balance-table th, .balance-table td {
-                padding: 0.7rem 0.5rem;
+                padding: 0.5rem 0.4rem;
             }
             .elegant-select {
+                font-size: 0.7rem;
+                padding: 0.35rem 0.5rem;
+            }
+            .static-cell {
                 font-size: 0.75rem;
-                padding: 0.45rem 0.6rem;
             }
             .tab-btn {
-                padding: 0.5rem 1rem;
-                font-size: 0.85rem;
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
             }
         }
     </style>
@@ -235,7 +274,7 @@
             <button class="action-button" id="resetBalanceBtn">⟳ Сбросить баланс</button>
             <button class="action-button primary" id="checkBalanceBtn">✓ Проверить баланс</button>
         </div>
-        <table class="balance-table">
+        <table class="balance-table" id="balanceTable">
             <thead>
                 <tr><th>Наименование показателя</th><th>На 31 декабря 2027 г.</th><th>На 31 декабря 2026 г.</th><th>На 31 декабря 2025 г.</th></tr>
             </thead>
@@ -249,7 +288,7 @@
             <button class="action-button" id="resetPlBtn">⟳ Сбросить ОФР</button>
             <button class="action-button primary" id="checkPlBtn">✓ Проверить ОФР</button>
         </div>
-        <table class="balance-table">
+        <table class="balance-table three-cols" id="plTable">
             <thead>
                 <tr><th>Наименование показателя</th><th>На 31 декабря 2027 г.</th><th>На 31 декабря 2026 г.</th></tr>
             </thead>
@@ -383,29 +422,28 @@
             });
             tbody.appendChild(tr);
         });
+        // Присвоим ID для удобства сброса
+        for (let idx = 0; idx < balanceRows.length; idx++) {
+            for (let year of [2025, 2026, 2027]) {
+                const td = document.getElementById(`balance_cell_${idx}_${year}`);
+                if (td && td.firstChild) td.firstChild.id = `balance_select_${idx}_${year}`;
+            }
+        }
     }
     
     function resetBalance() {
-        balanceRows.forEach((_, idx) => {
+        for (let idx = 0; idx < balanceRows.length; idx++) {
             balanceSelections[`${idx}_2025`] = null;
             balanceSelections[`${idx}_2026`] = null;
             balanceSelections[`${idx}_2027`] = null;
             balanceValidation[`${idx}_2025`] = null;
             balanceValidation[`${idx}_2026`] = null;
             balanceValidation[`${idx}_2027`] = null;
-            [2025, 2026, 2027].forEach(year => {
+            for (let year of [2025, 2026, 2027]) {
                 const sel = document.getElementById(`balance_select_${idx}_${year}`);
                 if (sel) sel.value = '__empty__';
                 const cell = document.getElementById(`balance_cell_${idx}_${year}`);
                 if (cell) { cell.classList.remove('cell-correct', 'cell-incorrect'); cell.classList.add('cell-neutral'); }
-            });
-        });
-        // перепривязка селектов после сброса (т.к. они пересоздаются при рендере, но у нас уже есть DOM)
-        // проще перевыставить значения всем селектам
-        for (let idx = 0; idx < balanceRows.length; idx++) {
-            for (let year of [2025, 2026, 2027]) {
-                const sel = document.getElementById(`balance_select_${idx}_${year}`);
-                if (sel) sel.value = '__empty__';
             }
         }
     }
@@ -494,19 +532,10 @@
             });
             tbody.appendChild(tr);
         });
-        // Дополнительная синхронизация ID для сброса
-        for (let idx = 0; idx < plRows.length; idx++) {
-            for (let year of [2026, 2027]) {
-                const sel = document.getElementById(`pl_select_${idx}_${year}`);
-                if (sel && !sel.hasAttribute('data-bound')) {
-                    // уже есть обработчик выше
-                }
-            }
-        }
     }
     
     function resetPl() {
-        plRows.forEach((_, idx) => {
+        for (let idx = 0; idx < plRows.length; idx++) {
             plSelections[`${idx}_2026`] = null;
             plSelections[`${idx}_2027`] = null;
             plValidation[`${idx}_2026`] = null;
@@ -519,22 +548,6 @@
             const cell2027 = document.getElementById(`pl_cell_${idx}_2027`);
             if (cell2026) { cell2026.classList.remove('cell-correct', 'cell-incorrect'); cell2026.classList.add('cell-neutral'); }
             if (cell2027) { cell2027.classList.remove('cell-correct', 'cell-incorrect'); cell2027.classList.add('cell-neutral'); }
-        });
-    }
-    
-    // ---------- Переключение вкладок + фикс ID для селектов после рендера ----------
-    function bindBalanceSelects() {
-        for (let idx = 0; idx < balanceRows.length; idx++) {
-            for (let year of [2025, 2026, 2027]) {
-                const sel = document.getElementById(`balance_select_${idx}_${year}`);
-                if (!sel) {
-                    // если селект не имеет id, присвоим (уже при рендере)
-                    const td = document.getElementById(`balance_cell_${idx}_${year}`);
-                    if (td && td.firstChild && td.firstChild.tagName === 'SELECT') {
-                        td.firstChild.id = `balance_select_${idx}_${year}`;
-                    }
-                }
-            }
         }
     }
     
@@ -543,13 +556,6 @@
     initPl();
     renderBalanceTable();
     renderPlTable();
-    // присвоим id для удобства сброса баланса
-    for (let idx = 0; idx < balanceRows.length; idx++) {
-        for (let year of [2025, 2026, 2027]) {
-            const td = document.getElementById(`balance_cell_${idx}_${year}`);
-            if (td && td.firstChild) td.firstChild.id = `balance_select_${idx}_${year}`;
-        }
-    }
     
     // Кнопки баланса
     document.getElementById('resetBalanceBtn').addEventListener('click', resetBalance);
@@ -573,8 +579,7 @@
         });
     });
     
-    // Дополнительный фикс: обновляем внешний вид после проверки при переключении – все ок.
-    console.log("Тренажёр с двумя листами загружен. 2027 год только пустой (зеленый)");
+    console.log("Тренажёр с двумя листами загружен. Ячейки сужены для компактности.");
 </script>
 </body>
 </html>
